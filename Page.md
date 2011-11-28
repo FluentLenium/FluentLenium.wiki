@@ -11,7 +11,7 @@ In that way, you can go in your test to that page with goTo(myPage)
 
 To control that you are in the good page, not only the url [accessible in your test via the void url() method] can be needed.
 Redefined the isAt methods to list all the assertions you have to make in order to be sure that you are in the good pages.
-For exemple, if I choose that the title will be sufficient to know if I'm in the page :
+For example, if I choose that the title will be sufficient to know if I'm in the page :
 
 ``` java
 @Override
@@ -20,9 +20,10 @@ public void isAt() {
 }
 ```
 
-Create you owm methods to easily fill form, go to a next page or what else can be needed in your test.
+Create you own methods to easily fill form, go to a next page or what else can be needed in your test.
 
-For exemple :
+For example :
+
 ``` java
 public class LoginPage extends FluentPage {
     public String getUrl() {
@@ -50,13 +51,13 @@ public void checkLoginFailed() {
 Or if you have the fest assert module (just made a static import org.fest.assertions.fluentlenium.FluentLeniumAssertions.assertThat)
 
 ``` java
-    public void checkLoginFailed() {
-     goTo(loginPage);
-     loginPage.fillAndSubmitLoginForm("login","wrongPass");
-      assertThat($(".error")).hasSize(1);
-      assertThat(loginPage).isAt();
-    }
-``` 
+public void checkLoginFailed() {
+    goTo(loginPage);
+    loginPage.fillAndSubmitLoginForm("login", "wrongPass");
+    assertThat($(".error")).hasSize(1);
+    assertThat(loginPage).isAt();
+}
+```
 
 ###Page usage
 You can use the annotation @Page to define your page easily.
@@ -83,6 +84,7 @@ public class AnnotationInitialization extends FluentTest {
 ```
 
 You can also used the factory createPage
+
 ``` java
 public class BeforeInitialization extends FluentTest {
     public WebDriver webDriver = new HtmlUnitDriver();
