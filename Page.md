@@ -13,17 +13,17 @@ To control that you are in the good page, not only the url [accessible in your t
 Redefined the isAt methods to list all the assertions you have to make in order to be sure that you are in the good pages.
 For exemple, if I choose that the title will be sufficient to know if I'm in the page :
 
-<pre><code>
-        @Override
-        public void isAt() {
-            assertThat($("title").first().getText()).contains("Selenium");
-        }
-</code></pre>
+``` java
+@Override
+public void isAt() {
+    assertThat($("title").first().getText()).contains("Selenium");
+}
+```
 
 Create you owm methods to easily fill form, go to a next page or what else can be needed in your test.
 
 For exemple :
-<pre><code>
+``` java
 public class LoginPage extends FluentPage {
     public String getUrl() {
         return "myCustomUrl";
@@ -85,24 +85,23 @@ For example :
 
 You can also used the factory createPage
 <pre><code>
-    public class BeforeInitialization extends FluentTest {
-        public WebDriver webDriver = new HtmlUnitDriver();
-        public TestPage2 page;
+public class BeforeInitialization extends FluentTest {
+    public WebDriver webDriver = new HtmlUnitDriver();
+    public TestPage2 page;
 
-         @Before
-         public void beforeTest() {
-              page  = createPage(TestPage2.class);
-         }
-        @Test
-        public void test_no_exception() {
-            page.go();
-        }
-
-
-        @Override
-        public WebDriver getDefaultDriver() {
-            return webDriver;
-        }
-
+    @Before
+    public void beforeTest() {
+        page = createPage(TestPage2.class);
     }
-</pre></code>
+
+    @Test
+    public void test_no_exception() {
+        page.go();
+    }
+
+    @Override
+    public WebDriver getDefaultDriver() {
+        return webDriver;
+    }
+}
+```
