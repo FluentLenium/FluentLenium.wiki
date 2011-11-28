@@ -36,37 +36,38 @@ public class LoginPage extends FluentPage {
         $("#create-button").click();
     }
 }
-</code></pre>
+```
 
 And the corresponding test :
-<pre><code>
+``` java
 public void checkLoginFailed() {
  goTo(loginPage);
  loginPage.fillAndSubmitLoginForm("login","wrongPass");
  loginPage.isAt();
 }
-</code></pre>
-   Or if you have the fest assert module (just made a static import org.fest.assertions.fluentlenium.FluentLeniumAssertions.assertThat)
+```
 
-    <pre><code>
+Or if you have the fest assert module (just made a static import org.fest.assertions.fluentlenium.FluentLeniumAssertions.assertThat)
+
+``` java
     public void checkLoginFailed() {
      goTo(loginPage);
      loginPage.fillAndSubmitLoginForm("login","wrongPass");
       assertThat($(".error")).hasSize(1);
       assertThat(loginPage).isAt();
     }
-    </code></pre>
+``` 
 
 ###Page usage
 You can use the annotation @Page to define your page easily.
 
 For example :
-<pre><code>public class AnnotationInitialization extends FluentTest {
+``` java
+public class AnnotationInitialization extends FluentTest {
     public WebDriver webDriver = new HtmlUnitDriver();
 
     @Page
     public TestPage2 page2;
-
 
     @Test
     public void test_no_exception() {
@@ -74,17 +75,15 @@ For example :
         //put your assertions here
     }
 
-
     @Override
     public WebDriver getDefaultDriver() {
         return webDriver;
     }
-
 }
-</code></pre>
+```
 
 You can also used the factory createPage
-<pre><code>
+``` java
 public class BeforeInitialization extends FluentTest {
     public WebDriver webDriver = new HtmlUnitDriver();
     public TestPage2 page;
