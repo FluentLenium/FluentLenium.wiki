@@ -42,9 +42,9 @@ public class LoginPage extends FluentPage {
 And the corresponding test :
 ``` java
 public void checkLoginFailed() {
- goTo(loginPage);
- loginPage.fillAndSubmitLoginForm("login","wrongPass");
- loginPage.isAt();
+    goTo(loginPage);
+    loginPage.fillAndSubmitLoginForm("login", "wrongPass");
+    loginPage.isAt();
 }
 ```
 
