@@ -2,7 +2,7 @@
 ### jUnit
 FluentLenium used jUnit by default. You can use test using jUnit assertions, but can of course use others frameworks, more fluent, as Fluent-assert or Hamcrest.
 
-``` java
+```java
  goTo("http://mywebpage/");
  fill("#firstName").with("toto");
  click("#create-button");
@@ -10,7 +10,7 @@ FluentLenium used jUnit by default. You can use test using jUnit assertions, but
 ```
 
 ### Fest-Assert
-``` java
+```java
 goTo("http://mywebpage/");
 fill("#firstName").with("toto");
 click("#create-button");
@@ -18,7 +18,7 @@ assertThat(title()).isEqualTo("Hello toto");
 ```
 
 ### Hamcrest
-``` java
+```java
  goTo("http://mywebpage/");
  fill("#firstName").with("toto");
  click("#create-button");
@@ -26,12 +26,13 @@ assertThat(title()).isEqualTo("Hello toto");
 ```
 
 ### Full example using Fest-Assert assertion framework
-``` java
+```java
 import org.junit.Test;
 
 import static org.fest.assertions.Assertions.assertThat;
 
 public class BingTest extends FluentTest {
+
     @Test
     public void title_of_bing_should_contain_search_query_name() {
         goTo("http://www.bing.com");
@@ -39,5 +40,6 @@ public class BingTest extends FluentTest {
         submit("#sb_form_go");
         assertThat(title()).contains("FluentLenium");
     }
+
 }
 ```
