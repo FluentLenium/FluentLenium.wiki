@@ -17,6 +17,14 @@ click("#create-button");
 assertThat(title()).isEqualTo("Hello toto");
 ```
 
+#### Static import using fest assert
+The static assertions to use fest assert
+
+```java
+import static org.fest.assertions.Assertions.assertThat;
+import static org.fest.assertions.fluentlenium.FluentLeniumAssertions.assertThat;
+```
+
 ### Hamcrest
 ```java
  goTo("http://mywebpage/");
