@@ -11,64 +11,67 @@ In that way, you can go in your test to that page with goTo(myPage)
 
 To control that you are in the good page, not only the url [accessible in your test via the void url() method] can be needed.
 Redefined the isAt methods to list all the assertions you have to make in order to be sure that you are in the good pages.
-For example, if I choose that the title will be sufficient to know if I'm in the page :
+For exemple, if I choose that the title will be sufficient to know if I'm in the page :
 
-``` java
-@Override
-public void isAt() {
-    assertThat($("title").first().getText()).contains("Selenium");
-}
+```java
+        @Override
+        public void isAt() {
+            assertThat(title()).contains("Selenium");
+        }
 ```
 
-Create you own methods to easily fill form, go to a next page or what else can be needed in your test.
+Create you owm methods to easily fill form, go to a next page or what else can be needed in your test.
 
-For example :
+For exemple :
 
-``` java
+```java
 public class LoginPage extends FluentPage {
     public String getUrl() {
         return "myCustomUrl";
     }
     public void isAt() {
-        assertThat($("title").first().getText()).isEqualTo("MyTitle");
+        assertThat(title()).isEqualTo("MyTitle");
     }
     public void fillAndSubmitForm(String... paramsOrdered) {
         fill("input").with(paramsOrdered);
-        $("#create-button").click();
+        click("#create-button");
     }
 }
 ```
 
 And the corresponding test :
-``` java
+
+```java
 public void checkLoginFailed() {
-    goTo(loginPage);
-    loginPage.fillAndSubmitLoginForm("login", "wrongPass");
-    loginPage.isAt();
+goTo(loginPage);
+loginPage.fillAndSubmitLoginForm("login","wrongPass");
+loginPage.isAt();
 }
 ```
 
 Or if you have the fest assert module (just made a static import org.fest.assertions.fluentlenium.FluentLeniumAssertions.assertThat)
 
-``` java
-public void checkLoginFailed() {
-    goTo(loginPage);
-    loginPage.fillAndSubmitLoginForm("login", "wrongPass");
-    assertThat($(".error")).hasSize(1);
-    assertThat(loginPage).isAt();
-}
+```java
+    public void checkLoginFailed() {
+     goTo(loginPage);
+     loginPage.fillAndSubmitLoginForm("login","wrongPass");
+      assertThat(find(".error")).hasSize(1);
+      assertThat(loginPage).isAt();
+    }
 ```
 
 ###Page usage
 You can use the annotation @Page to define your page easily.
 
 For example :
-``` java
-public class AnnotationInitialization extends FluentTest {
+
+```java
+ public class AnnotationInitialization extends FluentTest {
     public WebDriver webDriver = new HtmlUnitDriver();
 
     @Page
     public TestPage2 page2;
+
 
     @Test
     public void test_no_exception() {
@@ -76,33 +79,54 @@ public class AnnotationInitialization extends FluentTest {
         //put your assertions here
     }
 
+
     @Override
     public WebDriver getDefaultDriver() {
         return webDriver;
     }
+
 }
 ```
 
 You can also used the factory createPage
 
-``` java
+```java
 public class BeforeInitialization extends FluentTest {
     public WebDriver webDriver = new HtmlUnitDriver();
     public TestPage2 page;
 
-    @Before
-    public void beforeTest() {
-        page = createPage(TestPage2.class);
-    }
-
+     @Before
+     public void beforeTest() {
+          page  = createPage(TestPage2.class);
+     }
     @Test
     public void test_no_exception() {
         page.go();
     }
 
+
     @Override
     public WebDriver getDefaultDriver() {
         return webDriver;
     }
+
+}
+```
+
+Into a page, all FluentWebElement are automatically searched by name or id. For exemple, if you declare un FluentWebElement named createButton, it will look into the page to a element where id is createButton or name is createButton. All elements are proxified which means that the search is really done when you try to access the element.
+
+```java
+public class LoginPage extends FluentPage {
+   FluentWebElement createButton;
+   public String getUrl() {
+       return "myCustomUrl";
+   }
+   public void isAt() {
+       assertThat(title()).isEqualTo("MyTitle");
+   }
+   public void fillAndSubmitForm(String... paramsOrdered) {
+       fill("input").with(paramsOrdered);
+       createButton.click();
+   }
 }
 ```
