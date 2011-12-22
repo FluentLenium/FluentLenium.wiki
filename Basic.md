@@ -21,3 +21,6 @@ assertThat(title()).isEqualTo("Hello toto");</code></pre>
 ```
 
 Both syntax are equivalent. $ or find methods are aliases.
+
+### Basic Methods
+You can use url() , title() or pageSource() to get the url, the title or the page source of the current page.
