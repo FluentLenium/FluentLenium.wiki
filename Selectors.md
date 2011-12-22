@@ -54,6 +54,13 @@ Of course, if you are a regexp jedi, that's not needed !
 
 More will come soon to filter to create a complete search tool (containsWord, able to choose if you want to ignore case ...)
 
+###Static imports
+
+If you need to do some filtering :
+
+```java
+import static fr.javafreelance.fluentlenium.core.filter.FilterConstructor.*;
+```
 
 ### N-th
 If you want the first elements that matchs your criteria, just use :
