@@ -17,7 +17,7 @@ If you are more convenient to the JQuery Syntax, maybe something like that will 
 goTo("http://mywebpage/");
 $("#firstName").text("toto");
 $("#create-button").click();
-assertThat(title()).isEqualTo("Hello toto");</code></pre>
+assertThat(title()).isEqualTo("Hello toto");
 ```
 
 Both syntax are equivalent. $ or find methods are aliases.
