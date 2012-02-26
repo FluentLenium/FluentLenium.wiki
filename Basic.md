@@ -20,7 +20,7 @@ $("#create-button").click();
 assertThat(title()).isEqualTo("Hello toto");
 ```
 
-Both syntax are equivalent. `$` or `find` methods are aliases.
+Both syntax are equivalent. `$` and `find` are aliases of each other.
 
 ### Basic Methods
 You can use url() , title() or pageSource() to get the url, the title or the page source of the current page.
