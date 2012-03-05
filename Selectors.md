@@ -1,13 +1,13 @@
 ###  Selector
 #### Default Selector
-You can use CSS1, CSS2 and CSS3 selector with the same restrictions as in Selenium.
+You can use CSS1, CSS2 and CSS3 selectors with the same restrictions as in Selenium.
 
 If you want to find the list of elements which have
 - the id "title" : find("#title")
 - the class name "small" : find(".small")
 - the tag name "input" : find("input")
 
-You are free to use most of the CSS3 syntax, wich means that
+You are free to use most of the CSS3 syntax, which means that
 find("input[class=rightForm]")
 will return the list of all input elements which have the class rightForm
 
@@ -21,11 +21,11 @@ You can use filters to allow that kind of search. For example :
      find(".small",withText("This field is mandatory."))
 ```
 
-You can also chained filters :
+You can also chain filters :
 find(".small",withName("foo"),withId("id1")) will return all the elements matching the 3 criterias : - class .small ,id id1 and name foo.
 
-If you want others precisions that just the css selector, just use our filters features.
-For now, you have 6 differents filters :
+If you want other precisions that just the css selector, just use our filter features.
+For now, you have 6 different filters :
 - contains
 - notContains
 - startsWith
@@ -48,11 +48,11 @@ Or to be more precise, you can choose to use a regexp :
      find(".small", withName().notStartsWith(regex("na?me[0-9]*"))
 ```
 
-Contains, startsWith and endsWith with a regexp pattern are looking for a subsect of the pattern.
+Contains, startsWith and endsWith with a regexp pattern are looking for a match of the pattern.
 
 Of course, if you are a regexp jedi, that's not needed !
 
-More will come soon to filter to create a complete search tool (containsWord, able to choose if you want to ignore case ...)
+More will come soon to filter to create a complete search tool (containsWord, able to choose if you want to ignore case...)
 
 ###Static imports
 
@@ -63,7 +63,7 @@ import static fr.javafreelance.fluentlenium.core.filter.FilterConstructor.*;
 ```
 
 ### N-th
-If you want the first elements that matchs your criteria, just use :
+If you want the first elements that match your criteria, just use :
 
 ```java
 findFirst(myCssSelector) or find(myCssSelector).first()
@@ -83,9 +83,9 @@ find(myCssSelector,2,withName("foo"))
 
 
 #### Find on children
-     You can also chained the find call :
-     find(myCssSelector).find("input") will return all the web element input into the css selector tree.
-     You can add more indication :
+     You can also chain the find call :
+     find(myCssSelector).find("input") will return all the "input" elements into the css selector tree.
+     You can add more indications :
 
 ```java
      find(myCssSelector,2,withName("foo")).find("input",withName("bar"))
