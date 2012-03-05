@@ -10,7 +10,7 @@ To add FluentLenium to your project, just add the following dependency into your
 
 ```
 
-This dependency include the core of the framework and a fest-assert tool. If you don't need the fest-assert tool, you can grab only the core :
+This dependency includes the core of the framework and a fest-assert tool. If you don't need the fest-assert tool, you can grab only the core :
 
 ```xml 
         <dependency>
