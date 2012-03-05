@@ -1,8 +1,8 @@
 Launching the first test.
 Your Test Class may extend fr.javafreelance.fluentlenium.core.test.FluentTest By default, it use FirefoxWebDriver to launch all tests.
 After that, all your test methods will be able to be tested into a browser.
-The syntaxes offers directly by Selenium are quite a bit too verbose. FluentLenium proposes two differents syntaxes to easily launch tests.
-For examples, if you want to go to an adresse, fill a form and click to a button to submit and tests that the title of the page have changed
+The syntaxes offered directly by Selenium are quite a bit too verbose. FluentLenium proposes two different syntaxes to easily launch tests.
+For example, it can be used if you want to go to a URI, fill a form, click a submit button and test that the title of the page has changed.
 
 ``` java
 goTo("http://mywebpage/");
@@ -11,7 +11,7 @@ click("#create-button");
 assertThat(title()).isEqualTo("Hello toto");
 ```
 
-If you are more convenient to the JQuery Syntax, maybe something like that will be more natural for you:
+If you are more used to the JQuery Syntax, maybe something like that will be more natural for you:
 
 ``` java
 goTo("http://mywebpage/");
@@ -20,7 +20,7 @@ $("#create-button").click();
 assertThat(title()).isEqualTo("Hello toto");
 ```
 
-Both syntax are equivalent. `$` and `find` are aliases of each other.
+Both syntaxes are equivalent. `$` and `find` are aliases of each other.
 
 ### Basic Methods
 You can use url() , title() or pageSource() to get the url, the title or the page source of the current page.
