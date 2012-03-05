@@ -5,7 +5,7 @@ Page Pattern will enclose all the plumbing, which make tests a lot easier to rea
 Try to construct your Page thinking that it is better if you offer services from your page rather that just the internals of the page.
 A Page Object can modelize the whole page or just a part of it.
 
-To construct a Page, you have to extend fr.javafreelance.fluentlenium.core.FluentPage.
+To construct a Page, you have to extend the fr.javafreelance.fluentlenium.core.FluentPage class.
 In most of the cases, you have to define the url of the page by overriding the getUrl method.
 In that way, you can use the goTo(myPage) method in your test.
 
