@@ -1,6 +1,6 @@
 ## FluentLenium and others framework
 ### jUnit
-FluentLenium used jUnit by default. You can use test using jUnit assertions, but can of course use others frameworks, more fluent, as Fluent-assert or Hamcrest.
+FluentLenium uses jUnit by default. You can use test using jUnit assertions, but can of course use others frameworks, more fluent, as Fluent-assert or Hamcrest.
 
 ```java
  goTo("http://mywebpage/");
