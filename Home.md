@@ -1,15 +1,15 @@
 Welcome to the FluentLenium wiki!
 
-FluentLenium is built in top of Selenium Web Driver. It provides a simple syntax to construct easily interface test. 
+FluentLenium is built on top of Selenium Web Driver. It provides a simple syntax to easily construct interface test. 
 
-Just began to import the project via [Maven](wiki/maven)
+Just begin by importing the project via [Maven](wiki/maven)
 
 ## Basic
 
-Your Test Class may extend fr.javafreelance.fluentlenium.core.test.FluentTest By default, it uses FirefoxWebDriver to launch all tests.
+Your Test Class may extend fr.javafreelance.fluentlenium.core.test.FluentTest. By default, it uses FirefoxWebDriver to launch all tests.
 After that, all your test methods will be able to be tested into a browser.
-The syntaxes offers directly by Selenium are quite a bit too verbose. FluentLenium proposes two differents syntaxes to easily launch tests.
-For example, if you want to go to an adresse, fill a form and click to a button to submit and tests that the title of the page have changed
+The syntaxes directly offered by Selenium are quite a bit too verbose. FluentLenium proposes two different syntaxes to easily launch tests.
+For example, it can be used if you want to go to a URI, fill a form, click a submit button and test that the title of the page has changed.
 
 ``` java
 import fr.javafreelance.fluentlenium.core.test.FluentTest;
@@ -30,6 +30,6 @@ public class BingTest extends FluentTest {
 ```
 
 
-You can also use the [Page Object Pattern](wiki/Page) to use more fluent and maintenable test.
+You can also use the [Page Object Pattern](wiki/Page) to produce more fluent and maintainable test.
 
 
