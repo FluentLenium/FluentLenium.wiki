@@ -30,6 +30,6 @@ public class BingTest extends FluentTest {
 ```
 
 
-You can also use the [Page Object Pattern](wiki/Page) to produce more fluent and maintainable test.
+You can also use the [Page Object Pattern](Page-Object-Pattern) to produce more fluent and maintainable test.
 
 
