@@ -2,7 +2,7 @@
 If you need to click, fill, submit or clean an element or a list of elements, just go naturally for it.
 
 ### Fill
-`fill("input").with("bar") OR $("input").text("bar")` will fill all the elements with tag input with "bar".
+`fill("input").with("bar")` or `$("input").text("bar")` will fill all the elements with tag input with "bar".
 
 `fill("input").with("myLogin","myPassword")` will fill the first element of the input selection with myLogin, the second with myPassword. If there is a third input, the last value (myPassword) will be repeated over and over.
 
