@@ -4,7 +4,7 @@ To add FluentLenium to your project, just add the following dependency into your
         <dependency>
             <groupId>fr.javafreelance.fluentlenium</groupId>
             <artifactId>fluentlenium</artifactId>
-            <version>0.5.3</version>
+            <version>0.7.6</version>
             <scope>test</scope>
         </dependency>
 
@@ -16,7 +16,7 @@ This dependency includes the core of the framework and a fest-assert tool. If yo
         <dependency>
             <groupId>fr.javafreelance.fluentlenium</groupId>
             <artifactId>fluentlenium-core</artifactId>
-            <version>0.5.3</version>
+            <version>0.7.6</version>
             <scope>test</scope>
         </dependency>
 
