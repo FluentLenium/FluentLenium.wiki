@@ -59,7 +59,7 @@ More will come soon to filter to create a complete search tool (containsWord, ab
 If you need to do some filtering :
 
 ```java
-import static fr.javafreelance.fluentlenium.core.filter.FilterConstructor.*;
+import static org.fluentlenium.core.filter.FilterConstructor.*;
 ```
 
 ### N-th
