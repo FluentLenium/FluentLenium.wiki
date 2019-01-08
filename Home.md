@@ -1,3 +1,5 @@
-Welcome to the FluentLenium wiki!
+Hi there :)
 
-For more details visit our [FleuntLenium](http://fluentlenium.org) page!
+Wiki is not actively used in our project.
+
+For more details visit our [FleuntLenium](https://fluentlenium.com) page!
